@@ -1,0 +1,50 @@
+# AI Correlation System Configuration
+# ====================================
+# Configuration for the hybrid AI security event correlation system
+# integrated with Wazuh SIEM.
+
+# Wazuh Indexer (OpenSearch) connection
+wazuh_indexer:
+  host: "localhost"
+  port: 9200
+  username: "admin"
+  password: "admin"
+  use_ssl: true
+  verify_certs: false
+  index_pattern: "wazuh-alerts-*"
+  scroll_size: 1000
+  poll_interval_seconds: 5.0
+
+# Wazuh Manager API connection
+wazuh_api:
+  host: "localhost"
+  port: 55000
+  username: "wazuh-wui"
+  password: "wazuh-wui"
+  use_ssl: true
+  verify_certs: false
+
+# Pipeline parameters
+pipeline:
+  # Model architecture
+  d_token: 64                  # Embedding dimension for all models
+  n_ft_blocks: 3              # FT-Transformer layers
+  n_temporal_blocks: 3        # Temporal Transformer layers
+  n_gnn_layers: 2             # GraphSAGE convolution layers
+  n_heads: 4                  # Attention heads
+  dropout: 0.1
+
+  # Processing parameters
+  window_seconds: 60.0         # Tumbling window duration
+  max_seq_len: 256            # Max events per sequence
+  min_events_for_analysis: 5  # Minimum events to trigger analysis
+  n_graph_snapshots: 5        # Number of graph snapshots for temporal GNN
+  incident_threshold: 0.5     # Fusion score threshold for incident generation
+
+  # Device (cpu or cuda)
+  device: "cpu"
+
+# Logging
+logging:
+  level: "INFO"
+  file: null  # Set to path for file logging, e.g., "/var/log/ai_correlation.log"
